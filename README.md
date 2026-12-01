@@ -3,8 +3,8 @@
 Deep Learning Lab 7 — Vizja University, 01.12.2026 · Berke Turk
 
 **Colab notebook:** https://colab.research.google.com/drive/1eIRJwiH2dFZAXiGB_3XMzUpx--avDuMW?usp=sharing
-
-**Live app:** https://berke-turk-pneumonia-xray-cnn.streamlit.app/
+**Live app:** https://berke-turk-pneumonia-xray-cnn.streamlit.app/ — test images that were not used in training are in
+`dataset.zip` → `dataset/test/`.
 
 A customized CNN (3 convolution blocks, no pre-trained weights) that classifies chest X-ray images as **Normal** or **Pneumonia**, trained on a balanced 400-image subset with a patient-level 70/15/15 split, plus a Streamlit web app with image upload.
 
