@@ -19,6 +19,8 @@ pneumonia-xray-cnn/
 ├── data/
 │   └── dataset.zip             # the exact 400 images used (128x128 PNG, train/val/test) + manifest.csv
 └── results/
+    ├── notebook_outputs.txt    # all text outputs of the Colab run (model summary, training log, metrics, report)
+    ├── example_xrays.png       # example Normal and Pneumonia X-rays from the source dataset
     ├── training_curves.png     # training vs validation loss and accuracy
     ├── confusion_matrix.png    # test-set confusion matrix
     ├── dataset_samples.png     # example images from each split
@@ -38,8 +40,9 @@ The app files stay in the root because Streamlit Community Cloud runs `streamlit
 | F1-score | 0.857 |
 | Training time | 16.4 s, 12 epochs, Tesla T4 (early stopping) |
 | Model size | 49.1 MB |
+| Inference time | 98.8 ms per image (mean of 50 single-image calls, Tesla T4) |
 
-Inference time and the full classification report are in sections 8–12 of the notebook.
+The full training log, model summary and classification report are in [`results/notebook_outputs.txt`](results/notebook_outputs.txt).
 
 | Training curves | Confusion matrix |
 |---|---|
@@ -54,6 +57,8 @@ Test images that were not used in training are in `data/dataset.zip` → `datase
 
 ## Method
 - **Data:** 200 Normal + 200 Pneumonia X-rays, split by patient (no patient in more than one split): 283 train / 59 validation / 58 test.
+
+  ![Example X-rays](results/example_xrays.png)
   ![Dataset samples](results/dataset_samples.png)
 - **Preprocessing:** grayscale, 128×128, pixels scaled to [0, 1]; augmentation (rotation, zoom, shift, contrast) on the training set only.
 - **Model:** Conv(32) → Pool → Conv(64) → Pool → Conv(128) → Pool → Flatten → Dropout(0.5) → Dense(128, ReLU) → Dense(1, Sigmoid);

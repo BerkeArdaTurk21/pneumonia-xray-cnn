@@ -1,0 +1,117 @@
+Lab 7 - Pneumonia CNN: text outputs of the Colab run
+
+===== Dataset loading =====
+Using Colab cache for faster access to the 'chest-xray-pneumonia' dataset.
+Source: Kaggle (kagglehub) | available images per class: [3166, 8546]
+Subset: {'Normal': 200, 'Pneumonia': 200} | distinct patients: 369
+
+===== Patient-level split =====
+train  val  test
+Normal       140   26    34
+Pneumonia    143   33    24
+No patient appears in more than one split.
+
+===== Model summary =====
+Model: "custom_pneumonia_cnn"
+
+┃ Layer (type)                    ┃ Output Shape           ┃       Param # ┃
+│ augmentation (Sequential)       │ (None, 128, 128, 1)    │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d (Conv2D)                 │ (None, 128, 128, 32)   │           320 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ max_pooling2d (MaxPooling2D)    │ (None, 64, 64, 32)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_1 (Conv2D)               │ (None, 64, 64, 64)     │        18,496 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ max_pooling2d_1 (MaxPooling2D)  │ (None, 32, 32, 64)     │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ conv2d_2 (Conv2D)               │ (None, 32, 32, 128)    │        73,856 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ max_pooling2d_2 (MaxPooling2D)  │ (None, 16, 16, 128)    │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ flatten (Flatten)               │ (None, 32768)          │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dropout (Dropout)               │ (None, 32768)          │             0 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense (Dense)                   │ (None, 128)            │     4,194,432 │
+├─────────────────────────────────┼────────────────────────┼───────────────┤
+│ dense_1 (Dense)                 │ (None, 1)              │           129 │
+└─────────────────────────────────┴────────────────────────┴───────────────┘
+
+ Total params: 4,287,233 (16.35 MB)
+
+ Trainable params: 4,287,233 (16.35 MB)
+
+ Non-trainable params: 0 (0.00 B)
+
+===== Training log =====
+Epoch 1/15
+18/18 - 11s - 620ms/step - accuracy: 0.5053 - loss: 0.7273 - precision: 0.5068 - recall: 0.7762 - val_accuracy: 0.4407 - val_loss: 0.6932 - val_precision: 0.0000e+00 - val_recall: 0.0000e+00
+Epoch 2/15
+18/18 - 0s - 24ms/step - accuracy: 0.4947 - loss: 0.6943 - precision: 0.5000 - recall: 0.5245 - val_accuracy: 0.4407 - val_loss: 0.6937 - val_precision: 0.0000e+00 - val_recall: 0.0000e+00
+Epoch 3/15
+18/18 - 1s - 30ms/step - accuracy: 0.5088 - loss: 0.6931 - precision: 0.5667 - recall: 0.1189 - val_accuracy: 0.4407 - val_loss: 0.6943 - val_precision: 0.0000e+00 - val_recall: 0.0000e+00
+Epoch 4/15
+18/18 - 1s - 32ms/step - accuracy: 0.4947 - loss: 0.6936 - precision: 0.0000e+00 - recall: 0.0000e+00 - val_accuracy: 0.4407 - val_loss: 0.6926 - val_precision: 0.0000e+00 - val_recall: 0.0000e+00
+Epoch 5/15
+18/18 - 1s - 28ms/step - accuracy: 0.6325 - loss: 0.6851 - precision: 0.8095 - recall: 0.3566 - val_accuracy: 0.4407 - val_loss: 0.6789 - val_precision: 0.0000e+00 - val_recall: 0.0000e+00
+Epoch 6/15
+18/18 - 1s - 34ms/step - accuracy: 0.6219 - loss: 0.6525 - precision: 0.7000 - recall: 0.4406 - val_accuracy: 0.6949 - val_loss: 0.5955 - val_precision: 0.6471 - val_recall: 1.0000
+Epoch 7/15
+18/18 - 0s - 25ms/step - accuracy: 0.6360 - loss: 0.6260 - precision: 0.6370 - recall: 0.6503 - val_accuracy: 0.6441 - val_loss: 0.5859 - val_precision: 1.0000 - val_recall: 0.3636
+Epoch 8/15
+18/18 - 0s - 21ms/step - accuracy: 0.7845 - loss: 0.4819 - precision: 0.7929 - recall: 0.7762 - val_accuracy: 0.8814 - val_loss: 0.3172 - val_precision: 0.9062 - val_recall: 0.8788
+Epoch 9/15
+18/18 - 0s - 21ms/step - accuracy: 0.7915 - loss: 0.4430 - precision: 0.7838 - recall: 0.8112 - val_accuracy: 0.7797 - val_loss: 0.5756 - val_precision: 1.0000 - val_recall: 0.6061
+Epoch 10/15
+18/18 - 0s - 22ms/step - accuracy: 0.8375 - loss: 0.3665 - precision: 0.8440 - recall: 0.8322 - val_accuracy: 0.8475 - val_loss: 0.3912 - val_precision: 1.0000 - val_recall: 0.7273
+Epoch 11/15
+18/18 - 0s - 21ms/step - accuracy: 0.8622 - loss: 0.3146 - precision: 0.8662 - recall: 0.8601 - val_accuracy: 0.7458 - val_loss: 0.6927 - val_precision: 1.0000 - val_recall: 0.5455
+Epoch 12/15
+18/18 - 0s - 21ms/step - accuracy: 0.8551 - loss: 0.3113 - precision: 0.8696 - recall: 0.8392 - val_accuracy: 0.8814 - val_loss: 0.3279 - val_precision: 1.0000 - val_recall: 0.7879
+Epoch 12: early stopping
+Restoring model weights from the end of the best epoch: 8.
+Training time: 16.4 s for 12 epochs
+
+===== Test-set evaluation =====
+TP=21 TN=30 FP=4 FN=3 | test loss 0.3343
+Accuracy                0.8793
+Precision               0.8400
+Recall / Sensitivity    0.8750
+Specificity             0.8824
+F1-score                0.8571
+
+              precision    recall  f1-score   support
+
+      Normal      0.909     0.882     0.896        34
+   Pneumonia      0.840     0.875     0.857        24
+
+    accuracy                          0.879        58
+   macro avg      0.875     0.879     0.876        58
+weighted avg      0.881     0.879     0.880        58
+
+===== Model size and inference time =====
+Accuracy                          0.8793
+Precision                         0.8400
+Recall / Sensitivity              0.8750
+Specificity                       0.8824
+F1-score                          0.8571
+Final training loss               0.3113
+Final validation loss             0.3279
+Training time (s)                16.4000
+Model size (MB)                  49.1200
+Inference time per image (ms)    98.8000
+Inference time: mean of 50 single-image model.predict calls after one warm-up call, on GPU Tesla T4 (Google Colab).
+
+===== Results table =====
+Value
+Confusion matrix               TP = 21, TN = 30, FP = 4, FN = 3
+Accuracy                                        0.879 (51 / 58)
+Precision                                                 0.840
+Recall / Sensitivity     0.875 (21 of 24 pneumonia cases found)
+Specificity           0.882 (30 of 34 normal X-rays recognised)
+F1-score                                                  0.857
+Test loss                                                 0.334
+Training time         16.4 s, 12 epochs (best epoch 8 restored)
+Model size                                              49.1 MB
+Inference time                98.8 ms per image on GPU Tesla T4
